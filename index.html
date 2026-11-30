@@ -2185,22 +2185,40 @@ const ESP3V_OVR = `
 .v3 .pp9 .body{top:150px;bottom:84px}
 .v3 .pp9 .ig{gap:48px 70px;align-content:space-between;height:100%}
 .v3 .pp9 .ig li{font-size:21px;line-height:1.5}.v3 .pp9 .ig li::before{top:16px}
-.v3 .fin .ph{position:absolute;left:0;top:0;bottom:0;width:980px}
-.v3 .fin .mapbtn{left:44px;bottom:44px}
-.v3 .finr{position:absolute;left:980px;right:0;top:0;bottom:0;padding:90px 90px 80px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
-.v3 .finr::after{content:'';position:absolute;right:-170px;bottom:-70px;width:340px;height:430px;background:var(--w);transform:skewX(-16deg);z-index:0}
-.v3 .finr>*{position:relative;z-index:1}
-.v3 .finr h2{font:600 46px/1.15 'Platypi',Georgia,serif;letter-spacing:-.01em;margin:14px 0 0}
-.v3 .finr .cl{font:500 26px/1.75 'Geologica',sans-serif}
+.v3 .fin{background:var(--dk)}
+.v3 .fin .finov{position:absolute;inset:0;background:linear-gradient(90deg,rgba(32,37,42,.97),rgba(32,37,42,.9) 60%,rgba(32,37,42,.8));z-index:1}
+.v3 .fin .finbg{position:absolute;inset:0;z-index:0}
+.v3 .finm{position:absolute;right:110px;top:130px;width:780px;height:820px;border:2px solid var(--au);border-radius:12px;overflow:hidden;z-index:3}
+.v3 .finm .ph{position:absolute;left:0;top:0;right:0;bottom:0}
+.v3 .finm .mapbtn{left:28px;bottom:28px}
+.v3 .finr{position:absolute;left:110px;top:130px;bottom:130px;width:820px;display:flex;flex-direction:column;justify-content:space-between;z-index:3}
+.v3 .finr h2{font:600 52px/1.15 'Platypi',Georgia,serif;letter-spacing:-.01em;margin:16px 0 0}
+.v3 .finr .cl{font:500 27px/1.75 'Geologica',sans-serif;margin-top:14px}
+.v3 .fin .tiles{max-width:760px}
+.v3 .pp7 .cols{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:auto auto;grid-auto-flow:column;gap:18px;height:calc(100% - 66px)}
+.v3 .pp7 .col{display:contents}.v3 .pp7 .pc{flex:none;min-height:0}
+.v3 .tb{table-layout:fixed}
+.v3 .tb th{font:600 12px 'Geologica',sans-serif;letter-spacing:.16em;color:var(--g3);padding:2px 0 8px;border-bottom:1px solid var(--au);text-align:left}
+.v3 .tb td{padding:5px 0;border-top:1px solid rgba(176,141,86,.28);border-bottom:0!important;color:#2b2f34;font-size:16.5px}
+.v3 .tb tr:first-child td{border-top:0}
+.v3 .tb td:first-child b{font:600 21px 'Platypi',Georgia,serif}
+.v3 .tb th:nth-child(2),.v3 .tb td:nth-child(2),.v3 .tb th:nth-child(3),.v3 .tb td:nth-child(3){text-align:left;padding-right:0}
+.v3 .tb th:nth-child(4),.v3 .tb td:nth-child(4){padding-left:0;color:var(--g3)}
+.v3 .tb td.fm,.v3 .tb th:nth-child(5){padding-left:0;font-size:15px;color:#5f5950}.v3 .tb th:nth-child(5){font-size:12px;color:var(--g3)}
+.v3 .tb tr:last-child td{border-bottom:0}
 `;
-function ESP3V_CSS(){ return "@import url('https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500;600;700;800&family=Platypi:wght@400;500;600;700;800&display=swap');\n"+ESP2_CSS.replace(/Montserrat/g,'Geologica').replace(/Inter/g,'Geologica').replace(/\.ev2/g,'.ev2')+ESP3V_OVR; }
+function ESP3V_CSS(){ return "@import url('https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500;600;700;800&family=Platypi:wght@400;500;600;700;800&display=swap');\n"+ESP2_CSS.replace(/Montserrat/g,'Geologica').replace(/\bInter\b/g,'Geologica')+ESP3V_OVR; }
 function ESP3V_PAGES(){
-  const fnt = h => h.replace(/font:300 (\d+px\/[\d.]+) Montserrat/g,"font:500 $1 'Platypi',Georgia,serif").replace(/Montserrat/g,'Geologica').replace(/Inter/g,'Geologica').replace('margin:18px 0 34px;text-transform:uppercase','margin:18px 0 34px');
+  const fnt = h => h.replace(/font:300 (\d+px\/[\d.]+) Montserrat/g,"font:500 $1 'Platypi',Georgia,serif").replace(/Montserrat/g,'Geologica').replace(/\bInter\b/g,'Geologica').replace('margin:18px 0 34px;text-transform:uppercase','margin:18px 0 34px');
   return ESP2_PAGES.map((p,i)=>{
     let h = p.h;
-    if(i===2) h = h.replace(' · Tabela 1 (até 50 pessoas)','');
+    h = h.replace(/<div class="foot">.*?<\/div><\/div>\s*$/s,'</div>');
+    if(i===2) h = h.replace('Pacotes de locação · 1 diária de até 10 horas · Tabela 1 (até 50 pessoas) · condição especial por tempo determinado','Pacotes de locação').replace(/<div class="sb">[^<]*<\/div>/g,'');
+    if(i===4) h = h.replace(/<div class="grp">[^<]*<\/div>/,'').replace(/<span class="ab">LOCAÇÃO À PARTE<\/span>/g,'');
+    if(i===5) h = h.replace('<div class="eyebrow">Todos os ambientes</div>','');
+    if(i===6) h = h.replace(/<(div|p)[^>]*>Equipe capacitada para melhor atendê-lo\.<\/(div|p)>/,'');
     if(i===7) h = h.replace(/<div class="ph d" data-k="esp_p9_\d" data-l="[^"]*"><\/div>/g,'').replace('<div class="sh"></div>','').replace('style="top:256px"','');
-    if(i===8) h = '<div class="page dk fin"><div class="ph d" data-k="mapa" data-l="mapa"></div><div class="finr" style="left:980px"><div><img class="lg" src="§LOGO§" alt="Espaço Vista" style="margin-bottom:60px"><div class="eyebrow">Localização privilegiada</div><h2>Rua Juiz Achilles Veloso, 385<br>Estoril · Belo Horizonte/MG</h2></div><div class="tiles" style="grid-template-columns:repeat(2,1fr);margin:0">§TILE:whatsapp:WhatsApp§§TILE:instagram:Instagram§§TILE:video:Vídeo institucional§§TILE:tour:360° Tour virtual§</div><div style="border-top:0"><div class="eyebrow">Contato comercial</div><div class="cl" style="margin-top:14px">E-mail: contato@espacovista.com.br<br>Telefone / WhatsApp: (31) 3643-8566<br>www.espacovista.com.br<br>@ovistabh</div></div></div></div>';
+    if(i===8) h = '<div class="page dk fin"><div class="finm"><div class="ph d" data-k="mapa" data-l="mapa"></div></div><div class="ph d finbg" data-k="esp_capa" data-l="foto de capa"></div><div class="finov"></div><div class="finr" style="--m:left:980px"><div><img class="lg" src="§LOGO§" alt="Espaço Vista" style="margin-bottom:70px"><div class="eyebrow">Localização privilegiada</div><h2>Rua Juiz Achilles Veloso, 385<br>Estoril · Belo Horizonte/MG</h2></div><div class="tiles" style="grid-template-columns:repeat(2,1fr);margin:0">§TILE:whatsapp:WhatsApp§§TILE:instagram:Instagram§§TILE:video:Vídeo institucional§§TILE:tour:360° Tour virtual§</div><div style="border-top:0"><div class="eyebrow">Contato comercial</div><div class="cl">E-mail: contato@espacovista.com.br<br>Telefone / WhatsApp: (31) 3643-8566<br>www.espacovista.com.br<br>@ovistabh</div></div></div></div>';
     return {c:p.c, h:fnt(h)};
   });
 }
