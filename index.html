@@ -2154,6 +2154,26 @@ function bufPagesH(c){
 
 /* ═════ v3 "Layout Atual" com visual da agência: mesma estrutura do ESP2_PAGES, só tema (Platypi/Geologica, preto/bege) ═════ */
 const ESP3V_OVR = `
+@media(max-width:820px){
+.ev2.v3 .m,.ev2.v3 .ms{background:#F4ECE2}
+.ev2.v3 .ms.dk,.ev2.v3 .mct{background:#20252A;color:#fff}
+.ev2.v3 .mh .eyebrow{color:#B08D56}
+.ev2.v3 .mh h2{font:600 27px/1.15 'Platypi',Georgia,serif;text-transform:none;letter-spacing:0;color:#20252A}
+.ev2.v3 .mh h2 b{font-weight:700}.ev2.v3 .mh h2 em{color:#A6201C}
+.ev2.v3 .mexp .lead,.ev2.v3 .mnote{font-family:'Geologica',sans-serif!important;color:#3a3f45!important}
+.ev2.v3 .mdt,.ev2.v3 .mdt:last-of-type{border-color:rgba(176,141,86,.55)}
+.ev2.v3 .mdt{border-top:1.5px solid rgba(176,141,86,.55)}
+.ev2.v3 .mdt>summary{font:600 15px/1.3 'Geologica',sans-serif;text-transform:none;letter-spacing:0;color:#20252A}
+.ev2.v3 .mdt>summary em{font-family:'Geologica',sans-serif;color:#8a8070}
+.ev2.v3 .mdt>summary::after{color:#B08D56;font-family:'Geologica',sans-serif}
+.ev2.v3 .mpk .pk,.ev2.v3 .mpk .pk .pkb{background:#EBDFCD}
+.ev2.v3 .mpk .pkb h3{font-family:'Platypi',Georgia,serif!important;font-weight:600}
+.ev2.v3 .mpk .pk .pr b,.ev2.v3 .mpk .pk .cr b{font-family:'Platypi',Georgia,serif;font-weight:600}
+.ev2.v3 .mdb .sp h3,.ev2.v3 .mdb .apartbox h3{font-family:'Platypi',Georgia,serif;font-weight:600;text-transform:none}
+.ev2.v3 .mctb h2{font:500 26px/1.2 'Platypi',Georgia,serif!important}
+.ev2.v3 .mctb>div:not(.tiles) div{font-family:'Geologica',sans-serif!important;font-weight:500!important}
+.ev2.v3 .mcover .eyebrow{color:#D9B97E!important}
+}
 .v3 .pn{position:absolute;right:80px;bottom:14px;z-index:6;font:500 13px 'Geologica',sans-serif;letter-spacing:.16em;color:var(--g3)}
 @media(max-width:820px){.v3 .pn{display:none}}
 .v3 .apartbox .apv{margin:2px 0 12px;padding:10px 0 12px;border-top:1px solid rgba(176,141,86,.5);border-bottom:1px solid rgba(176,141,86,.5)}
