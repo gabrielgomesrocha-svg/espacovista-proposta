@@ -2154,6 +2154,8 @@ function bufPagesH(c){
 
 /* ═════ v3 "Layout Atual" com visual da agência: mesma estrutura do ESP2_PAGES, só tema (Platypi/Geologica, preto/bege) ═════ */
 const ESP3V_OVR = `
+.v3 .pn{position:absolute;right:80px;bottom:14px;z-index:6;font:500 13px 'Geologica',sans-serif;letter-spacing:.16em;color:var(--g3)}
+@media(max-width:820px){.v3 .pn{display:none}}
 .v3 .apartbox .apv{margin:2px 0 12px;padding:10px 0 12px;border-top:1px solid rgba(176,141,86,.5);border-bottom:1px solid rgba(176,141,86,.5)}
 .v3 .apartbox .apv small{display:block;font:600 12px 'Geologica',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--au);margin-bottom:4px}
 .v3 .apartbox .apv b{font:600 38px 'Platypi',Georgia,serif;color:var(--k)}
@@ -2224,7 +2226,7 @@ function ESP3V_PAGES(){
   const fnt = h => h.replace(/font:300 (\d+px\/[\d.]+) Montserrat/g,"font:500 $1 'Platypi',Georgia,serif").replace(/Montserrat/g,'Geologica').replace(/\bInter\b/g,'Geologica').replace('margin:18px 0 34px;text-transform:uppercase','margin:18px 0 34px');
   return ESP2_PAGES.map((p,i)=>{
     let h = p.h;
-    h = h.replace(/<div class="foot">.*?<\/div><\/div>\s*$/s,'</div>');
+    h = h.replace(/<div class="foot">.*?<\/div>(<\/div>\s*)$/s,'<div class="pn">§N§ / §NP§</div>$1');
     if(i===2) h = h.replace('Pacotes de locação · 1 diária de até 10 horas · Tabela 1 (até 50 pessoas) · condição especial por tempo determinado','Pacotes de locação').replace(/<div class="sb">[^<]*<\/div>/g,'');
     if(i>=3&&i<=5) h = h.replace(/<b>deste valor revertidos em crédito de consumação\.<\/b> Na prática: (§\wL§) de locação \+ (§\wC§) em consumação\. Condição válida por tempo determinado\./,'<b>revertidos em crédito de consumação</b></div><div class="eq">Na prática: <b>$1</b> de locação <i>+</i> <b>$2</b> em consumação');
     if(i===3){
