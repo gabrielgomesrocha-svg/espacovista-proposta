@@ -2018,6 +2018,7 @@ const HIB_CSS = `@import url('https://fonts.googleapis.com/css2?family=Geologica
 .hbz .mapbtn{position:absolute;left:18px;bottom:18px;z-index:6;background:var(--w);color:#fff;font:600 15px 'Geologica';letter-spacing:.04em;padding:12px 20px;border-radius:6px;box-shadow:0 4px 16px rgba(0,0,0,.3)}
 .hbz .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0}
 .hbz .tile{display:block;text-decoration:none;color:var(--g1);border:1px solid var(--au);border-radius:6px;padding:15px 18px;font:500 calc(var(--fs)*1.05) 'Geologica';letter-spacing:.12em;text-transform:uppercase;background:transparent!important}
+.hbz .fn{display:grid;grid-template-columns:1fr;padding:0}.hbz .fnm{position:relative;height:280px}.hbz .fnm .ph{position:absolute;inset:0;min-height:0}.hbz .fnr{position:relative;padding:var(--pd);display:flex;flex-direction:column;gap:22px;overflow:hidden;background:var(--wd)}.hbz .fnr::after{content:'';position:absolute;right:-80px;bottom:-40px;width:140px;height:240px;background:var(--w);transform:skewX(-16deg)}.hbz .fnr>*{position:relative;z-index:1}.hbz .fnr .addr{font:500 20px/1.4 'Platypi',Georgia,serif;color:#e8dfd2;margin-top:12px}.hbz .fnr .cl{font:500 17px/1.7 'Geologica'}.hbz .fnr .cl small{display:block;font:500 11px 'Geologica';letter-spacing:.2em;text-transform:uppercase;color:var(--au);margin-top:12px}
 .hbz .ct{position:relative;overflow:hidden}.hbz .ct::before{content:'';position:absolute;right:-12%;top:-6%;width:48%;height:112%;background:var(--w);transform:skewX(-16deg);z-index:0}
 .hbz .ct>*{position:relative;z-index:1}
 .hbz .ct .cl{font:500 calc(var(--fb)*1.3)/1.7 'Geologica'}.hbz .ct .cl small{display:block;font:500 calc(var(--fs)*.9) 'Geologica';letter-spacing:.2em;text-transform:uppercase;color:var(--au);margin-top:14px;line-height:1.2}
@@ -2056,6 +2057,13 @@ const HIB_CSS = `@import url('https://fonts.googleapis.com/css2?family=Geologica
  .hbz .dn .bev{margin-top:6px;padding-top:6px;font-size:14px}.hbz .dn .al{padding:10px 0}.hbz .dn .alh{margin-bottom:6px}
  .hbz .dn .opt{padding:12px 20px;gap:30px}.hbz .dn .opt .v{font-size:34px}.hbz .dn .opt .n{font-size:13.5px;margin-top:4px;line-height:1.35}
  .hbz .dn .nt{font-size:13px;margin-top:4px}
+ .hbz .fn{display:grid;grid-template-columns:1fr 780px;padding:0}.hbz .fnm{position:relative;height:auto}.hbz .fnm .ph{position:absolute;inset:0;min-height:0;height:auto}.hbz .fnm .mapbtn{left:40px;bottom:40px}
+ .hbz .fnr{position:relative;padding:90px 80px 80px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}.hbz .fnr::after{content:'';position:absolute;right:-190px;bottom:-60px;width:330px;height:400px;background:var(--w);transform:skewX(-16deg);z-index:0}.hbz .fnr>*{position:relative;z-index:1}
+ .hbz .fnr .cl{font-size:25px;line-height:1.55}.hbz .fnr .cl small{font-size:13px;margin-top:20px}
+ .hbz .fnr h2{font-size:58px}.hbz .fnr .addr{font:500 28px/1.4 'Platypi',Georgia,serif;margin-top:20px;color:#e8dfd2}
+ .hbz .v3df .dif p{font-size:23px;line-height:1.6}.hbz .v3df .dif h3{font-size:20px}.hbz .v3df .dif i{font-size:68px}.hbz .v3df .dif{gap:60px 70px}
+ .hbz .v3eq .row{padding:9px 0;font-size:17.5px}.hbz .v3eq .h4{font-size:19px;margin-bottom:6px}
+ .hbz .v3ig .ig{gap:54px 56px}.hbz .v3ig .ig ul{font-size:18px;line-height:1.6}.hbz .v3ig .ig h3{font-size:24px}.hbz .v3ig .ig li{padding:5px 0}
  .hbz .dn2 .ul li{padding:1px 0;font-size:14.5px}.hbz .dn2 .big{font-size:36px}.hbz .dn2 .h4{font-size:15.5px;margin-bottom:4px;padding-bottom:4px}.hbz .dn2 .t2{font-size:48px}.hbz .dn2 .opt{padding:9px 18px}.hbz .dn2 .opt .v{font-size:30px}
 }`;
 function tplEng(t){ const L = tplGet(t); return (L && L.engine) || ''; }
@@ -2141,6 +2149,60 @@ function bufPagesH(c){
   const tile = (k,l) => L[k] ? '<a class="tile" href="'+esc(L[k])+'" target="_blank">'+l+'</a>' : '<div class="tile">'+l+'</div>';
   P.push('<section class="page dk ct" id="b-ct"><div class="pb" style="justify-content:center;max-width:1000px">'+lg+'<h2 class="t2" style="margin:46px 0 30px">Fale com o Buffet Vista</h2><div class="tiles">'+tile('whatsapp','WhatsApp')+tile('instagram','Instagram')+'</div><div class="cl"><small>E-mail</small>contato@espacovista.com.br<small>Telefone / WhatsApp</small>(31) 3643-8566<small>Site</small>www.espacovista.com.br<small>Instagram</small>@ovistabh</div></div></section>');
   return '<div class="hbz"><style>'+HIB_CSS+'</style>'+P.join('\n')+'</div>';
+}
+
+
+/* ═════ v3 "Layout Atual" com visual da agência: mesma estrutura do ESP2_PAGES, só tema (Platypi/Geologica, preto/bege) ═════ */
+const ESP3V_OVR = `
+.ev2.v3{--w:#A6201C;--wd:#20252A;--k:#1D2126;--g1:#EBDFCD;--g2:#DCCDB8;--g3:#7B746B;--dk:#20252A;--bg:#F4ECE2;--au:#B08D56}
+.v3 .page{background:var(--bg)}
+.v3 .dk{background:var(--dk)}
+.v3 .eyebrow,.v3 .dk .eyebrow{color:var(--au)}
+.v3 .band h2{font:600 64px/1 'Platypi',Georgia,serif;text-transform:none;letter-spacing:-.01em}
+.v3 .band h2 b{font-weight:700}.v3 .band h2 em{color:#DDB97A;font-weight:600}
+.v3 .sp h3,.v3 .inv .h h3,.v3 .pkb h3,.v3 .dif h3,.v3 .ig h3,.v3 .apartbox h3{font-family:'Platypi',Georgia,serif;text-transform:none;font-weight:600;letter-spacing:0}
+.v3 .sp h3{font-size:30px}.v3 .inv .h h3{font-size:34px}.v3 .pkb h3{font-size:22px;line-height:1.2}.v3 .dif h3{font-size:25px}.v3 .ig h3{font-size:25px}.v3 .pp9 .ig h3{font-size:30px}.v3 .apartbox h3{font-size:28px}
+.v3 .card .v,.v3 .pk .pr b,.v3 .pk .cr b,.v3 .card.hl .v{font-family:'Platypi',Georgia,serif;font-weight:600;letter-spacing:-.01em}
+.v3 .sp,.v3 .dif div,.v3 .ig section{border-top:2px solid var(--au)}
+.v3 .pc{background:var(--g1)}.v3 .fmt{background:var(--g1)}
+.v3 .pc h4{border-bottom-color:var(--au);color:var(--k)}.v3 .fmt h4{color:var(--k)}
+.v3 .pc .r{border-bottom-color:rgba(176,141,86,.35)}.v3 .fmt .r{border-bottom-color:rgba(176,141,86,.45)}
+.v3 .chip{background:var(--g1)}
+.v3 .inv{background:#FBF7F1;border-top-color:var(--au)}
+.v3 .card{background:#F3EADC}.v3 .card.ob{background:#FBF7F1;border-color:var(--g2)}
+.v3 .card.hl{background:var(--wd)}.v3 .card.hl small.t{color:var(--au);opacity:1}
+.v3 .card small.t{color:var(--au)}
+.v3 .card .badge{color:var(--wd)}
+.v3 .pk{background:#FBF7F1;border-color:var(--g2)}.v3 .pk .cr{background:var(--wd)}
+.v3 .pk.apart,.v3 .apartbox,.v3 .card.dashed{background:transparent;border-color:var(--au)}
+.v3 .pk.apart .cr2,.v3 .apartbox .note{background:var(--g1)}
+.v3 .ab,.v3 .grp{background:var(--wd)}
+.v3 .tile{background:#2e353b!important;border-left-color:var(--au)}
+.v3 .tb td{border-top-color:var(--g2)}.v3 .tb tr:last-child td{border-bottom-color:var(--g2)}
+.v3 .lead{color:#2b2f34}.v3 .mapbtn{background:var(--w)}
+.v3 .pp7 .band,.v3 .pp9 .band{height:104px;background:var(--wd)}
+.v3 .pp7 .band h2,.v3 .pp9 .band h2{font-size:54px;bottom:20px}.v3 .pp9 .band .lg{height:38px;top:33px}
+.v3 .pp9 .body{top:150px;bottom:84px}
+.v3 .pp9 .ig{gap:48px 70px;align-content:space-between;height:100%}
+.v3 .pp9 .ig li{font-size:21px;line-height:1.5}.v3 .pp9 .ig li::before{top:16px}
+.v3 .fin .ph{position:absolute;left:0;top:0;bottom:0;width:980px}
+.v3 .fin .mapbtn{left:44px;bottom:44px}
+.v3 .finr{position:absolute;left:980px;right:0;top:0;bottom:0;padding:90px 90px 80px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.v3 .finr::after{content:'';position:absolute;right:-170px;bottom:-70px;width:340px;height:430px;background:var(--w);transform:skewX(-16deg);z-index:0}
+.v3 .finr>*{position:relative;z-index:1}
+.v3 .finr h2{font:600 46px/1.15 'Platypi',Georgia,serif;letter-spacing:-.01em;margin:14px 0 0}
+.v3 .finr .cl{font:500 26px/1.75 'Geologica',sans-serif}
+`;
+function ESP3V_CSS(){ return "@import url('https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500;600;700;800&family=Platypi:wght@400;500;600;700;800&display=swap');\n"+ESP2_CSS.replace(/Montserrat/g,'Geologica').replace(/Inter/g,'Geologica').replace(/\.ev2/g,'.ev2')+ESP3V_OVR; }
+function ESP3V_PAGES(){
+  const fnt = h => h.replace(/font:300 (\d+px\/[\d.]+) Montserrat/g,"font:500 $1 'Platypi',Georgia,serif").replace(/Montserrat/g,'Geologica').replace(/Inter/g,'Geologica').replace('margin:18px 0 34px;text-transform:uppercase','margin:18px 0 34px');
+  return ESP2_PAGES.map((p,i)=>{
+    let h = p.h;
+    if(i===2) h = h.replace(' · Tabela 1 (até 50 pessoas)','');
+    if(i===7) h = h.replace(/<div class="ph d" data-k="esp_p9_\d" data-l="[^"]*"><\/div>/g,'').replace('<div class="sh"></div>','').replace('style="top:256px"','');
+    if(i===8) h = '<div class="page dk fin"><div class="ph d" data-k="mapa" data-l="mapa"></div><div class="finr" style="left:980px"><div><img class="lg" src="§LOGO§" alt="Espaço Vista" style="margin-bottom:60px"><div class="eyebrow">Localização privilegiada</div><h2>Rua Juiz Achilles Veloso, 385<br>Estoril · Belo Horizonte/MG</h2></div><div class="tiles" style="grid-template-columns:repeat(2,1fr);margin:0">§TILE:whatsapp:WhatsApp§§TILE:instagram:Instagram§§TILE:video:Vídeo institucional§§TILE:tour:360° Tour virtual§</div><div style="border-top:0"><div class="eyebrow">Contato comercial</div><div class="cl" style="margin-top:14px">E-mail: contato@espacovista.com.br<br>Telefone / WhatsApp: (31) 3643-8566<br>www.espacovista.com.br<br>@ovistabh</div></div></div></div>';
+    return {c:p.c, h:fnt(h)};
+  });
 }
 const HH_COQ_STYLE=`
 :root{--w:#8B0000;--wd:#5C0000;--k:#141414;--g1:#F3F1F1;--g2:#DCD8D8;--g3:#8A8585;--wh:#fff}
@@ -3054,7 +3116,8 @@ function espPages(c){
   const photo = (m,k,l,st)=>{ if(!c.F[k]){ return (k==='mapa' && L.mapa) ? '<a href="'+esc(L.mapa)+'" target="_blank" style="display:contents">'+m+mapBtn+'</a>' : m; } const img = '<div class="ph d has"'+(st||'')+'><img src="'+c.F[k]+'" style="'+c.st(k)+'" alt=""></div>';
     return (k==='mapa' && L.mapa) ? '<a href="'+esc(L.mapa)+'" target="_blank" style="display:contents">'+img+mapBtn+'</a>' : img; };
   const H = tplEng('esp')==='hib';
-  const pg0 = (H ? ESP3_PAGES : ESP2_PAGES).filter(p=>!p.c || p.c.split('|').some(k=>sel[k])), ids = pg0.map(p=>p.id);
+  const E3 = tplEng('esp')==='ev3';
+  const pg0 = (E3 ? ESP3V_PAGES() : H ? ESP3_PAGES : ESP2_PAGES).filter(p=>!p.c || p.c.split('|').some(k=>sel[k])), ids = pg0.map(p=>p.id);
   let pgs = pg0.map(p=>p.h);
   const hasBuf = espBufOn(e);
   pgs = pgs.map((h,i)=>{
@@ -3075,6 +3138,7 @@ function espPages(c){
     return h;
   });
   if(H) return '<div class="hbz"><style>'+HIB_CSS+'</style>'+pgs.join('')+'</div>';
+  if(E3) return '<div class="ev2 v3"><style>'+ESP3V_CSS()+'</style>'+pgs.join('')+'</div>';
   return '<div class="ev2"><style>'+ESP2_CSS+'</style>'+pgs.join('')+'</div>';
 }
 /* ═════════ PROPOSTA DE BUFFET — modelo (9 páginas, 1920×1080) · mesmo padrão visual do Espaço ═════════ */
@@ -3687,6 +3751,7 @@ let TPL = {ativo:{}, custom:[]}, TPL_FORCE = null, TPL_SEL = {}, TE = null;
 function tplLoad(v){ try{ if(v && typeof v==='object') TPL = {ativo:v.ativo||{}, custom:Array.isArray(v.custom)?v.custom:[]}; }catch(e){} }
 const TPL_BUILTIN = [
   {id:'hib_esp', tipo:'esp', nome:'Híbrido · Agência + Espaço Vista', engine:'hib', builtin:true, vars:{}, font:'', css:'', textos:[]},
+  {id:'v3_esp', tipo:'esp', nome:'Atual + visual da agência (v3)', engine:'ev3', builtin:true, vars:{}, font:'', css:'', textos:[]},
   {id:'hib_buf', tipo:'buf', nome:'Híbrido · Agência + Buffet Vista', engine:'hib', builtin:true, vars:{}, font:'', css:'', textos:[]}
 ];
 const TPL_HIBV = {w:'#A6201C',wd:'#20252A',k:'#1D2126',g1:'#F4ECE2'};
@@ -3772,7 +3837,7 @@ function tplOpen(t,ro){
 function tplPanel(){
   const L = TE.L, p = $('tpl-ed-p'); if(!p) return;
   p.innerHTML = '<label class="fl">Nome do layout</label><input id="te-nome" value="'+esc(L.nome)+'" oninput="I2.tplEdSet(\'nome\',this.value)">'
-    +'<div class="te-h">Cores</div>'+TPL_VARS.map(v=>'<div class="te-r"><span>'+v[1]+'</span><input type="color" value="'+(L.vars[v[0]]||(L.engine==='hib'?TPL_HIBV[v[0]]:v[2]))+'" oninput="I2.tplEdVar(\''+v[0]+'\',this.value)"><button class="te-x" title="Voltar à cor original" onclick="I2.tplEdVar(\''+v[0]+'\',\'\')">↺</button></div>').join('')
+    +'<div class="te-h">Cores</div>'+TPL_VARS.map(v=>'<div class="te-r"><span>'+v[1]+'</span><input type="color" value="'+(L.vars[v[0]]||(L.engine?TPL_HIBV[v[0]]:v[2]))+'" oninput="I2.tplEdVar(\''+v[0]+'\',this.value)"><button class="te-x" title="Voltar à cor original" onclick="I2.tplEdVar(\''+v[0]+'\',\'\')">↺</button></div>').join('')
     +'<div class="te-h">Fonte</div><select onchange="I2.tplEdSet(\'font\',this.value)">'+TPL_FONTS.map(f=>'<option value="'+esc(f[0])+'" '+(f[0]===(L.font||'')?'selected':'')+'>'+f[1]+'</option>').join('')+'</select>'
     +'<div class="te-h">Textos</div><p class="te-p">Clique em qualquer texto da prévia ao lado para editar. Textos iguais no documento são alterados juntos. Dados do cliente e valores não são editáveis aqui.</p><div id="te-tx"></div>'
     +'<div class="te-h">CSS avançado (opcional)</div><textarea id="te-css" rows="5" placeholder=".ev2 h2{letter-spacing:.1em}" oninput="I2.tplEdSet(\'css\',this.value)">'+esc(L.css||'')+'</textarea>';
