@@ -2197,6 +2197,13 @@ const ESP3V_OVR = `
 .v3 .fin .tiles{max-width:760px}
 .v3 .pp7 .cols{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:auto auto;grid-auto-flow:column;gap:18px;height:calc(100% - 66px)}
 .v3 .pp7 .col{display:contents}.v3 .pp7 .pc{flex:none;min-height:0}
+.v3 .card.hl .eq{margin-top:10px;padding-top:10px;border-top:1px solid rgba(176,141,86,.55);font:500 16px/1.35 'Geologica',sans-serif;color:#e8dfd2}
+.v3 .card.hl .eq b{font:600 24px 'Platypi',Georgia,serif;color:#fff;margin:0 2px}
+.v3 .card.hl .eq i{font-style:normal;color:var(--au);margin:0 6px;font-size:20px}
+.v3 .common{margin:10px 0 4px;font:500 15px 'Geologica',sans-serif;color:var(--g3);letter-spacing:.02em}
+.v3 .common b{color:var(--k);font-weight:600}
+.v3 .pp7 .pc .r{padding:11px 0}.v3 .pp7 .pc h4{margin-bottom:10px}.v3 .pp7 .pc{padding:20px 24px}
+.v3 .pp9 .ig li{padding:8px 0 8px 18px}.v3 .pp9 .ig li::before{top:19px}.v3 .pp9 .ig{gap:40px 80px}
 .v3 .tb{table-layout:fixed}
 .v3 .tb th{font:600 12px 'Geologica',sans-serif;letter-spacing:.16em;color:var(--g3);padding:2px 0 8px;border-bottom:1px solid var(--au);text-align:left}
 .v3 .tb td{padding:5px 0;border-top:1px solid rgba(176,141,86,.28);border-bottom:0!important;color:#2b2f34;font-size:16.5px}
@@ -2214,6 +2221,17 @@ function ESP3V_PAGES(){
     let h = p.h;
     h = h.replace(/<div class="foot">.*?<\/div><\/div>\s*$/s,'</div>');
     if(i===2) h = h.replace('Pacotes de locação · 1 diária de até 10 horas · Tabela 1 (até 50 pessoas) · condição especial por tempo determinado','Pacotes de locação').replace(/<div class="sb">[^<]*<\/div>/g,'');
+    if(i>=3&&i<=5) h = h.replace(/<b>deste valor revertidos em crédito de consumação\.<\/b> Na prática: (§\wL§) de locação \+ (§\wC§) em consumação\. Condição válida por tempo determinado\./,'<b>revertidos em crédito de consumação</b></div><div class="eq">Na prática: <b>$1</b> de locação <i>+</i> <b>$2</b> em consumação');
+    if(i===3){
+      h = h.replace('<ul><li>Painel de Led','<ul><li>Painel de Led').replace('<li>Vista panorâmica</li></ul></div></div></div>','</ul></div></div></div>');
+      h = h.replace('<li>Ativação de mídia</li><li>Jardim vertical</li><li>Mobiliário completo</li><li>Climatizado</li><li>Vista panorâmica</li>','<li>Ativação de mídia</li><li>Jardim vertical</li><li>Climatizado</li>');
+      h = h.replace('<li>Área coberta e descoberta</li><li>Ativação de mídia</li><li>Mobiliário completo</li><li>Vista panorâmica</li>','<li>Área coberta e descoberta</li><li>Ativação de mídia</li>');
+      h = h.replace('<p class="lead" style="font-size:19.5px">','<p class="lead" style="font-size:19.5px">').replace('</p>\n<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:30px;mar','</p>\n<div class="common">Nos três ambientes: <b>mobiliário completo</b> · <b>vista panorâmica</b></div>\n<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:30px;mar');
+    }
+    if(i===4){
+      h = h.replace('<li>Coffee Point</li><li>Wi-fi banda larga</li><li>Climatizado</li><li>Mobiliário executivo</li>','<li>Coffee Point</li><li>Mobiliário executivo</li>').replace('<li>Mobiliário</li><li>Wi-fi banda larga</li><li>Climatizado</li><li>Sala integrada','<li>Sala integrada');
+      h = h.replace('<div style="display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:20px">','<div class="common" style="margin-top:14px">Nas duas salas: <b>Wi-fi banda larga</b> · <b>climatizado</b> · <b>mobiliário</b></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:10px">');
+    }
     if(i===4) h = h.replace(/<div class="grp">[^<]*<\/div>/,'').replace(/<span class="ab">LOCAÇÃO À PARTE<\/span>/g,'');
     if(i===5) h = h.replace('<div class="eyebrow">Todos os ambientes</div>','');
     if(i===6) h = h.replace(/<(div|p)[^>]*>Equipe capacitada para melhor atendê-lo\.<\/(div|p)>/,'');
