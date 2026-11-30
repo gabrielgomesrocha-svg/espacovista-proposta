@@ -2154,6 +2154,11 @@ function bufPagesH(c){
 
 /* ═════ v3 "Layout Atual" com visual da agência: mesma estrutura do ESP2_PAGES, só tema (Platypi/Geologica, preto/bege) ═════ */
 const ESP3V_OVR = `
+.v3 .apartbox .apv{margin:2px 0 12px;padding:10px 0 12px;border-top:1px solid rgba(176,141,86,.5);border-bottom:1px solid rgba(176,141,86,.5)}
+.v3 .apartbox .apv small{display:block;font:600 12px 'Geologica',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--au);margin-bottom:4px}
+.v3 .apartbox .apv b{font:600 38px 'Platypi',Georgia,serif;color:var(--k)}
+.v3 .pp5 .inv .card,.v3 .inv .card{padding:16px 24px}
+.v3 .inv .card .v{font-size:36px}
 .ev2.v3{--w:#A6201C;--wd:#20252A;--k:#1D2126;--g1:#EBDFCD;--g2:#DCCDB8;--g3:#7B746B;--dk:#20252A;--bg:#F4ECE2;--au:#B08D56}
 .v3 .page{background:var(--bg)}
 .v3 .dk{background:var(--dk)}
@@ -2233,6 +2238,12 @@ function ESP3V_PAGES(){
       h = h.replace('<div style="display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:20px">','<div class="common" style="margin-top:14px">Nas duas salas: <b>Wi-fi banda larga</b> · <b>climatizado</b> · <b>mobiliário</b></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:10px">');
     }
     if(i===4) h = h.replace(/<div class="grp">[^<]*<\/div>/,'').replace(/<span class="ab">LOCAÇÃO À PARTE<\/span>/g,'');
+    if(i===4){
+      h = h.replace('<h3>Sala Tiradentes</h3><p>','<h3>Sala Tiradentes</h3><div class="apv"><small>Locação à parte · por diária de até 10 horas</small><b>§tT§</b></div><p>');
+      h = h.replace(/<!--S:tira--><div class="card dashed">.*?<\/div><\/div><!--\/S:tira-->/s,'');
+      h = h.replace('<div style="display:grid;grid-template-columns:2.4fr 1fr;gap:34px"><!--S:ouro-->','<div style="display:grid;grid-template-columns:1fr;gap:0"><!--S:ouro-->');
+      h = h.replace('<div class="inv" style="height:310px">','<div class="inv" style="height:300px;padding-top:22px">');
+    }
     if(i===5) h = h.replace('<div class="eyebrow">Todos os ambientes</div>','');
     if(i===6) h = h.replace(/<(div|p)[^>]*>Equipe capacitada para melhor atendê-lo\.<\/(div|p)>/,'');
     if(i===7) h = h.replace(/<div class="ph d" data-k="esp_p9_\d" data-l="[^"]*"><\/div>/g,'').replace('<div class="sh"></div>','').replace('style="top:256px"','');
