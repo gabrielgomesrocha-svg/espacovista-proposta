@@ -923,7 +923,7 @@ function catGast(){
     + ['a','m'].map(f=>TN.map(n=>'<th class="'+(f==='m'?'c51'+(n===1?' c51s':''):'')+'">T'+n+'</th>').join('')).join('') + '</tr></thead><tbody id="cat-gast-tb">';
   CAT.gast.forEach((x,i)=>{ h += '<tr data-q="'+esc(norm(x.name))+'"'+(q && norm(x.name).indexOf(q)<0 ? ' style="display:none"' : '')+'><td><input value="'+esc(x.name)+'" onchange="I2.catF(\'gast\','+i+',\'name\',this.value)"></td><td><div class="cdw"><textarea class="cds" rows="1" onchange="I2.catF(\'gast\','+i+',\'desc\',this.value)">'+esc(x.desc)+'</textarea><button type="button" class="cdx" title="Expandir / recolher o texto" onclick="this.previousElementSibling.classList.toggle(\'open\')">⤢</button></div></td>'
     + ['a','m'].map(f=>TN.map(n=>'<td class="'+(f==='m'?'c51'+(n===1?' c51s':''):'')+'">'+numIn(x.p[n+f],'I2.catP(\'gast\','+i+',\''+n+f+'\',this.value)')+'</td>').join('')).join('')
-    + '<td><button class="x-btn" onclick="I2.catDel(\'gast\','+i+')">×</button></td></tr>'; });
+    + '<td style="white-space:nowrap"><button class="mv-b" title="Subir" onclick="I2.catMv(\'gast\','+i+',-1)">▲</button><button class="mv-b" title="Descer" onclick="I2.catMv(\'gast\','+i+',1)">▼</button><button class="x-btn" onclick="I2.catDel(\'gast\','+i+')">×</button></td></tr>'; });
   return h + '</tbody></table></div><button class="btn btn-o" style="margin-top:10px" onclick="I2.catAdd(\'gast\')">＋ Novo item de gastronomia</button>';
 }
 function catEquip(){
@@ -1927,6 +1927,7 @@ Object.assign(I2, {
     else CAT[k].push({name:'Novo item', desc:'', p:{1:0,2:0,3:0}});
     catSet(true); renderCatalogo();
     const el = k==='spaces' ? document.querySelector('.i2-cs:last-of-type input') : (k==='gast' ? document.querySelector('#cat-gast-tb tr input') : null); if(el){ el.focus(); el.select(); } },
+  catMv(k,i,dir){ const a = CAT[k], j = i+dir; if(!a || j<0 || j>=a.length) return; const t = a[i]; a[i] = a[j]; a[j] = t; catSet(true); renderCatalogo(); setTimeout(()=>{ const r = document.querySelectorAll('#cat-gast-tb tr')[j]; if(r){ r.scrollIntoView({block:'nearest'}); r.style.transition='background .2s'; r.style.background='#fff3c4'; setTimeout(()=>r.style.background='',900); } },30); },
   async catDel(k,i){ const x = CAT[k][i]; if(!(await ask('Excluir "'+x.name+'" do catálogo? As propostas já salvas mantêm os valores e os nomes que têm hoje.','Excluir item'))) return; CAT[k].splice(i,1); catSet(true); renderCatalogo(); },
   async catSave(){
     if(catTab==='md'){ await I2.midiaSaveNow(); return; }
