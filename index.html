@@ -3896,12 +3896,14 @@ let TPL = {ativo:{}, custom:[]}, TPL_FORCE = null, TPL_SEL = {}, TE = null;
 
 function tplLoad(v){ try{ if(v && typeof v==='object') TPL = {ativo:v.ativo||{}, custom:Array.isArray(v.custom)?v.custom:[]}; }catch(e){} }
 const TPL_BUILTIN = [
-  {id:'v3_esp', tipo:'esp', nome:'Atual + visual da agência (v3)', engine:'ev3', builtin:true, vars:{}, font:'', css:'', textos:[]},
-  {id:'v3_buf', tipo:'buf', nome:'Atual + visual da agência (v3)', engine:'bv3', builtin:true, vars:{}, font:'', css:'', textos:[]},
+  {id:'v3_esp', tipo:'esp', nome:'Versão 1: Identidade Visual (Nova)', engine:'ev3', builtin:true, vars:{}, font:'', css:'', textos:[]},
+  {id:'v3_buf', tipo:'buf', nome:'Versão 1: Identidade Visual (Nova)', engine:'bv3', builtin:true, vars:{}, font:'', css:'', textos:[]},
 ];
 const TPL_HIBV = {w:'#A6201C',wd:'#20252A',k:'#1D2126',g1:'#F4ECE2'};
 const tplAll = () => TPL_BUILTIN.concat(TPL.custom);
-function tplGet(t){ if(TPL_FORCE && t in TPL_FORCE) return TPL_FORCE[t]; const id = TPL.ativo[t]; return id ? (tplAll().find(x=>x.id===id && x.tipo===t)||null) : null; }
+const TPL_DEF = {esp:'v3_esp', buf:'v3_buf'};
+const tplActId = t => { const a = TPL.ativo[t]; if(a==='legacy') return ''; if(a===undefined || a===null || a==='') return TPL_DEF[t]||''; return a; };
+function tplGet(t){ if(TPL_FORCE && t in TPL_FORCE) return TPL_FORCE[t]; const id = tplActId(t); return id ? (tplAll().find(x=>x.id===id && x.tipo===t)||null) : null; }
 const tplEsc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const tplNorm = s => String(s).replace(/\s+/g,' ').trim();
 const tplWords = s => tplNorm(s).split(' ').map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('\\s+');
@@ -3947,14 +3949,14 @@ function tplSampleHtml(t,L){
 }
 async function tplSave(){ try{ await Store.setSetting('templates',TPL); }catch(e){ say('Não foi possível salvar os templates: '+e.message); } }
 const tplLayouts = t => tplAll().filter(x=>x.tipo===t);
-const tplSel = t => { const s = (t in TPL_SEL) ? TPL_SEL[t] : (TPL.ativo[t]||''); return (s && tplAll().some(x=>x.id===s)) ? s : ''; };
+const tplSel = t => { const s = (t in TPL_SEL) ? TPL_SEL[t] : tplActId(t); return (s && tplAll().some(x=>x.id===s)) ? s : ''; };
 const tplObj = (t,id) => id ? (tplAll().find(x=>x.id===id)||null) : null;
 
 function tplRender(){
   const g = $('tpl-grid'); if(!g) return;
-  g.innerHTML = TPL_TIPOS.map(T=>{ const sel = tplSel(T.id), act = (TPL.ativo[T.id]||'')===sel;
+  g.innerHTML = TPL_TIPOS.map(T=>{ const sel = tplSel(T.id), act = tplActId(T.id)===sel;
     return '<div class="tpl-c"><div class="tpl-th" id="tpl-th-'+T.id+'" style="height:'+Math.round(T.h*0.2)+'px"></div><div class="tpl-b"><div><b>'+esc(T.nome)+'</b><small>'+esc(T.sub)+'</small></div>'
-      +'<select onchange="I2.tplPick(\''+T.id+'\',this.value)"><option value="">Layout atual (Espaço Vista)</option>'+tplLayouts(T.id).map(x=>'<option value="'+x.id+'" '+(x.id===sel?'selected':'')+'>'+esc(x.nome)+'</option>').join('')+'</select>'
+      +'<select onchange="I2.tplPick(\''+T.id+'\',this.value)">'+tplLayouts(T.id).filter(x=>x.builtin).map(x=>'<option value="'+x.id+'" '+(x.id===sel?'selected':'')+'>'+esc(x.nome)+'</option>').join('')+'<option value="" '+(sel===''?'selected':'')+'>Versão 2: Identidade Visual (Antiga)</option>'+tplLayouts(T.id).filter(x=>!x.builtin).map(x=>'<option value="'+x.id+'" '+(x.id===sel?'selected':'')+'>'+esc(x.nome)+'</option>').join('')+'</select>'
       +'<div class="tpl-ac"><button class="btn btn-o btn-sm" onclick="I2.tplView(\''+T.id+'\')">👁 Ver</button><button class="btn btn-o btn-sm" onclick="I2.tplEdit(\''+T.id+'\')">✎ Editar</button><button class="btn btn-o btn-sm" onclick="I2.tplDup(\''+T.id+'\')">⧉ Duplicar</button>'+(sel && !tplObj(T.id,sel).builtin?'<button class="btn btn-o btn-sm" onclick="I2.tplDel(\''+T.id+'\')">🗑</button>':'')+'</div>'
       +(act ? '<div class="tpl-use on">✔ Em uso nos novos documentos</div>' : '<button class="btn btn-w btn-sm" onclick="I2.tplUse(\''+T.id+'\')">Usar nos novos documentos</button>')+'</div></div>'; }).join('');
   TPL_TIPOS.forEach((T,i)=>setTimeout(()=>tplThumb(T),60+i*120));
@@ -4024,9 +4026,9 @@ Object.assign(I2,{
   async tplEdSave(){ if(!TE) return; const L = TE.L; L.nome = (L.nome||'').trim() || 'Layout sem nome';
     const j = TPL.custom.findIndex(x=>x.id===L.id); if(j>=0) TPL.custom[j] = L; else TPL.custom.push(L);
     TPL_SEL[L.tipo] = L.id; await tplSave(); tplClose(); tplRender(); say('Layout salvo. Clique em “Usar nos novos documentos” para aplicá-lo.'); },
-  async tplUse(t){ const id = tplSel(t); if(id) TPL.ativo[t] = id; else delete TPL.ativo[t]; await tplSave(); tplRender(); say(id ? 'Layout aplicado aos novos documentos.' : 'Voltou ao layout atual.'); },
+  async tplUse(t){ const id = tplSel(t); TPL.ativo[t] = id || 'legacy'; await tplSave(); tplRender(); say('Layout aplicado aos novos documentos.'); },
   async tplDup(t){ const cur = tplObj(t,tplSel(t)), L = cur ? JSON.parse(JSON.stringify(cur)) : {tipo:t, vars:{}, font:'', css:'', textos:[]};
-    L.id = uid(); delete L.builtin; L.tipo = t; L.nome = (cur ? cur.nome : 'Layout atual')+' (cópia)'; TPL.custom.push(L); TPL_SEL[t] = L.id; await tplSave(); tplRender(); say('Layout duplicado — clique em Editar para personalizar.'); },
+    L.id = uid(); delete L.builtin; L.tipo = t; L.nome = (cur ? cur.nome : 'Versão 2: Identidade Visual (Antiga)')+' (cópia)'; TPL.custom.push(L); TPL_SEL[t] = L.id; await tplSave(); tplRender(); say('Layout duplicado — clique em Editar para personalizar.'); },
   async tplDel(t){ const id = tplSel(t), L = tplObj(t,id); if(!L || L.builtin) return; if(!(await ask('Excluir o layout “'+L.nome+'”?','Excluir'))) return;
     TPL.custom = TPL.custom.filter(x=>x.id!==id); if(TPL.ativo[t]===id) delete TPL.ativo[t]; delete TPL_SEL[t]; await tplSave(); tplRender(); }
 });
