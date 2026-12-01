@@ -3383,7 +3383,7 @@ function bufPages(c){
   /* 5 almoço executivo + master */
   P.push('<section class="page bf rm" id="b5">'+band('Almoço <b>Executivo</b> e <b>Master</b>',['bz_al1','bz_al2','bz_al3'],'sm')+'<div class="body" style="top:176px">'+bufAlmBlock(c,'Executivo','Executivo','1 opção')+bufAlmBlock(c,'Master','Master','1 opção')+'</div>'+foot(5)+'</section>');
   /* 6 premium + mineiro + sobremesas */
-  const sb = BUF_SOB.map(s=>'<div><span>'+s[1]+'</span><b>'+c.pp(s[0])+'</b></div>').join('');
+  const sb = BUF_SOB.filter(s=>!/^R\$\s*0,00$/.test(String(c.pp(s[0])).trim())).map(s=>'<div><span>'+s[1]+'</span><b>'+c.pp(s[0])+'</b></div>').join('');
   P.push('<section class="page bf dn" id="b6">'+band('Almoço <b>Premium</b> e <b>Mineiro</b>',['bz_pr1','bz_pr2','bz_pr3'],'sm')+'<div class="body" style="top:176px">'+bufAlmBlock(c,'Premium','Premium','1 opção')+bufAlmBlock(c,'Mineiro','Mineiro','2 opções')+'<div class="alb"><div class="alh"><h3><b>Sobremesas</b></h3><div class="pr" style="font-size:15px;color:#666;font-weight:600"><span style="margin:0">Valor cobrado por pessoa</span></div></div><div class="sob">'+sb+'</div></div></div>'+foot(6)+'</section>');
   /* 7 buteco */
   const but = c.hb, coq = c.hc;
@@ -3885,10 +3885,8 @@ let TPL = {ativo:{}, custom:[]}, TPL_FORCE = null, TPL_SEL = {}, TE = null;
 
 function tplLoad(v){ try{ if(v && typeof v==='object') TPL = {ativo:v.ativo||{}, custom:Array.isArray(v.custom)?v.custom:[]}; }catch(e){} }
 const TPL_BUILTIN = [
-  {id:'hib_esp', tipo:'esp', nome:'Híbrido · Agência + Espaço Vista', engine:'hib', builtin:true, vars:{}, font:'', css:'', textos:[]},
   {id:'v3_esp', tipo:'esp', nome:'Atual + visual da agência (v3)', engine:'ev3', builtin:true, vars:{}, font:'', css:'', textos:[]},
   {id:'v3_buf', tipo:'buf', nome:'Atual + visual da agência (v3)', engine:'bv3', builtin:true, vars:{}, font:'', css:'', textos:[]},
-  {id:'hib_buf', tipo:'buf', nome:'Híbrido · Agência + Buffet Vista', engine:'hib', builtin:true, vars:{}, font:'', css:'', textos:[]}
 ];
 const TPL_HIBV = {w:'#A6201C',wd:'#20252A',k:'#1D2126',g1:'#F4ECE2'};
 const tplAll = () => TPL_BUILTIN.concat(TPL.custom);
