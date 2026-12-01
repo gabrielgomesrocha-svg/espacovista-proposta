@@ -439,6 +439,9 @@ body.sb-off .main{margin-left:0}
 .te-x{border:0;background:none;color:var(--gr);cursor:pointer;font-size:14px}.te-p{font-size:11.5px;color:var(--gr);line-height:1.45;margin:0}
 .te-t{display:flex;gap:6px;align-items:flex-start;font-size:11.5px;border:1px solid var(--ru);border-radius:6px;padding:5px 7px;margin-bottom:5px}.te-t s{color:var(--gr);flex:1}.te-t span{flex:1;color:var(--dk);font-weight:600}
 #te-css{width:100%;font:11px/1.4 monospace}
+
+.cgw{display:flex;align-items:center;gap:4px}.cgw input{flex:1;min-width:0}.cgrab{cursor:grab;color:#b9aeae;font-size:13px;letter-spacing:-2px;user-select:none;padding:0 2px}.cgrab:hover{color:var(--w)}.cgrab:active{cursor:grabbing}
+.i2-ct3 tr.dr-src{opacity:.4}.i2-ct3 tr.dr-top td{box-shadow:inset 0 3px 0 -1px var(--w)}.i2-ct3 tr.dr-bot td{box-shadow:inset 0 -3px 0 -1px var(--w)}
 .hh-top{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
 .hh-sw{display:flex;border:1px solid var(--bd,#d9d4d4);border-radius:6px;overflow:hidden}
 .hh-sw button{border:0;background:#fff;padding:8px 14px;font-size:12px;cursor:pointer;color:#555}
@@ -921,7 +924,7 @@ function catGast(){
   let h = '<div class="i2-cbar"><input id="cat-q" placeholder="Buscar item…" oninput="I2.catFilter()" value="'+esc(($('cat-q')||{}).value||'')+'"><button class="btn btn-o btn-sm" onclick="I2.catAdd(\'gast\')">＋ Novo item</button></div>';
   h += '<div class="tw"><table class="i2-ct3"><thead><tr><th rowspan="2" style="min-width:200px">Item</th><th rowspan="2" style="min-width:200px">Descrição</th><th colspan="3" class="g">Até 50 pessoas</th><th colspan="3" class="g c51 c51s">A partir de 51 pessoas</th><th rowspan="2"></th></tr><tr>'
     + ['a','m'].map(f=>TN.map(n=>'<th class="'+(f==='m'?'c51'+(n===1?' c51s':''):'')+'">T'+n+'</th>').join('')).join('') + '</tr></thead><tbody id="cat-gast-tb">';
-  CAT.gast.forEach((x,i)=>{ h += '<tr data-q="'+esc(norm(x.name))+'"'+(q && norm(x.name).indexOf(q)<0 ? ' style="display:none"' : '')+'><td><input value="'+esc(x.name)+'" onchange="I2.catF(\'gast\','+i+',\'name\',this.value)"></td><td><div class="cdw"><textarea class="cds" rows="1" onchange="I2.catF(\'gast\','+i+',\'desc\',this.value)">'+esc(x.desc)+'</textarea><button type="button" class="cdx" title="Expandir / recolher o texto" onclick="this.previousElementSibling.classList.toggle(\'open\')">⤢</button></div></td>'
+  CAT.gast.forEach((x,i)=>{ h += '<tr data-q="'+esc(norm(x.name))+'"'+(q && norm(x.name).indexOf(q)<0 ? ' style="display:none"' : '')+' data-ci="'+i+'"><td><div class="cgw"><span class="cgrab" draggable="true" title="Arraste para mudar a posição">⋮⋮</span><input value="'+esc(x.name)+'" onchange="I2.catF(\'gast\','+i+',\'name\',this.value)"></div></td><td><div class="cdw"><textarea class="cds" rows="1" onchange="I2.catF(\'gast\','+i+',\'desc\',this.value)">'+esc(x.desc)+'</textarea><button type="button" class="cdx" title="Expandir / recolher o texto" onclick="this.previousElementSibling.classList.toggle(\'open\')">⤢</button></div></td>'
     + ['a','m'].map(f=>TN.map(n=>'<td class="'+(f==='m'?'c51'+(n===1?' c51s':''):'')+'">'+numIn(x.p[n+f],'I2.catP(\'gast\','+i+',\''+n+f+'\',this.value)')+'</td>').join('')).join('')
     + '<td style="white-space:nowrap"><button class="mv-b" title="Subir" onclick="I2.catMv(\'gast\','+i+',-1)">▲</button><button class="mv-b" title="Descer" onclick="I2.catMv(\'gast\','+i+',1)">▼</button><button class="x-btn" onclick="I2.catDel(\'gast\','+i+')">×</button></td></tr>'; });
   return h + '</tbody></table></div><button class="btn btn-o" style="margin-top:10px" onclick="I2.catAdd(\'gast\')">＋ Novo item de gastronomia</button>';
@@ -1844,6 +1847,12 @@ function normalize(p){
 function showLogin(){ $('i2-login').classList.add('on'); }
 if(window.__AUDIT){ I2._a = { get:()=>({DATA:JSON.parse(JSON.stringify(DATA)), P:JSON.parse(JSON.stringify(P)), R:calcAll(), HH:HH_PRECOS, HHS:HHS?JSON.parse(JSON.stringify(HHS)):null}),
   mut:f=>{ f(P); touch(); renderBody(); }, clean:()=>{ dirty = false; }, hh:()=>hhCalc(HHS), print:()=>buildPrint(P,calcAll(),false), money:money, link:(t,e,i)=>hhShowLink(t,e,i) }; }
+(function(){ let cd = null; const clr = ()=>document.querySelectorAll('#cat-gast-tb tr.dr-top,#cat-gast-tb tr.dr-bot,#cat-gast-tb tr.dr-src').forEach(r=>r.classList.remove('dr-top','dr-bot','dr-src'));
+  document.addEventListener('dragstart',e=>{ const g = e.target.closest && e.target.closest('.cgrab'); if(!g) return; const tr = g.closest('tr[data-ci]'); if(!tr) return; cd = +tr.dataset.ci; try{ e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain',String(cd)); e.dataTransfer.setDragImage(tr,20,16); }catch(x){} setTimeout(()=>tr.classList.add('dr-src'),0); });
+  document.addEventListener('dragover',e=>{ if(cd===null) return; const tr = e.target.closest && e.target.closest('tr[data-ci]'); if(!tr) return; e.preventDefault(); const r = tr.getBoundingClientRect(), after = e.clientY > r.top + r.height/2; document.querySelectorAll('#cat-gast-tb tr.dr-top,#cat-gast-tb tr.dr-bot').forEach(x=>x.classList.remove('dr-top','dr-bot')); tr.classList.add(after?'dr-bot':'dr-top'); });
+  document.addEventListener('drop',e=>{ if(cd===null) return; const tr = e.target.closest && e.target.closest('tr[data-ci]'); const f = cd; cd = null; if(!tr){ clr(); return; } e.preventDefault(); const r = tr.getBoundingClientRect(), after = e.clientY > r.top + r.height/2; clr(); I2.catDrop('gast',f,+tr.dataset.ci,after); });
+  document.addEventListener('dragend',()=>{ clr(); cd = null; });
+})();
 (function(){ let drag = null; const clr = ()=>document.querySelectorAll('tr.dr-top,tr.dr-bot,tr.dr-src').forEach(r=>r.classList.remove('dr-top','dr-bot','dr-src'));
   document.addEventListener('dragstart',e=>{ const g = e.target.closest && e.target.closest('.grab'); if(!g){ return; } const tr = g.closest('tr[data-l]'); if(!tr) return; drag = {l:tr.dataset.l,d:tr.dataset.d,cat:tr.dataset.cat}; try{ e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain',drag.l); e.dataTransfer.setDragImage(tr,20,16); }catch(x){} setTimeout(()=>tr.classList.add('dr-src'),0); });
   document.addEventListener('dragover',e=>{ if(!drag) return; const tr = e.target.closest && e.target.closest('tr[data-l]'); if(!tr || tr.dataset.d!==drag.d || tr.dataset.cat!==drag.cat) return; e.preventDefault(); const r = tr.getBoundingClientRect(), after = e.clientY > r.top + r.height/2; document.querySelectorAll('tr.dr-top,tr.dr-bot').forEach(x=>x.classList.remove('dr-top','dr-bot')); tr.classList.add(after?'dr-bot':'dr-top'); });
@@ -1927,6 +1936,7 @@ Object.assign(I2, {
     else CAT[k].push({name:'Novo item', desc:'', p:{1:0,2:0,3:0}});
     catSet(true); renderCatalogo();
     const el = k==='spaces' ? document.querySelector('.i2-cs:last-of-type input') : (k==='gast' ? document.querySelector('#cat-gast-tb tr input') : null); if(el){ el.focus(); el.select(); } },
+  catDrop(k,from,to,after){ const a = CAT[k]; if(from===to) return; const it = a.splice(from,1)[0]; let j = to > from ? to-1 : to; if(after) j++; a.splice(j,0,it); catSet(true); renderCatalogo(); setTimeout(()=>{ const r = document.querySelectorAll('#cat-gast-tb tr')[j]; if(r){ r.style.background='#fff3c4'; setTimeout(()=>r.style.background='',900); } },30); },
   catMv(k,i,dir){ const a = CAT[k], j = i+dir; if(!a || j<0 || j>=a.length) return; const t = a[i]; a[i] = a[j]; a[j] = t; catSet(true); renderCatalogo(); setTimeout(()=>{ const r = document.querySelectorAll('#cat-gast-tb tr')[j]; if(r){ r.scrollIntoView({block:'nearest'}); r.style.transition='background .2s'; r.style.background='#fff3c4'; setTimeout(()=>r.style.background='',900); } },30); },
   async catDel(k,i){ const x = CAT[k][i]; if(!(await ask('Excluir "'+x.name+'" do catálogo? As propostas já salvas mantêm os valores e os nomes que têm hoje.','Excluir item'))) return; CAT[k].splice(i,1); catSet(true); renderCatalogo(); },
   async catSave(){
