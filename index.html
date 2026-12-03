@@ -2729,7 +2729,8 @@ function hhCoqFull(c){
 
 /* ═════ Churrasco Vista — mesma estrutura da Comida de Buteco (5 páginas) ═════ */
 function hhChuFull(c){
-  const pieces = hhButPages(c).split(/(?=<!-- (?:CAPA|PÁGINA \d) -->)/).filter(x=>x.trim());   // [capa, p1, p2, p3, p4]
+  const c2 = Object.assign({}, c, {img:(i,k)=> c.img(i===5?4:i,k)});   // topo da página 2 usa a foto da capa
+  const pieces = hhButPages(c2).split(/(?=<!-- (?:CAPA|PÁGINA \d) -->)/).filter(x=>x.trim());   // [capa, p1, p2, p3, p4]
   const li = a => a.map(x=>'<li>'+x+'</li>').join('');
   const cli = c.cli ? `<div class="for"><small>Preparada para</small><b>${c.cli.replace(/</g,'&lt;')}</b></div>` : '';
   const cover = `<!-- CAPA -->
